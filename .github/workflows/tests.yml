@@ -26,6 +26,6 @@ jobs:
           node-version: "22"
       - uses: gradle/actions/setup-gradle@v4
       - name: Run check
-        env:
-          GRADLE_OPTS: -Dorg.gradle.java.installations.paths=${{ env.JAVA_HOME_21_X64 }}:${{ env.JAVA_HOME_25_X64 }}
-        run: ./gradlew check --stacktrace
+        # Invoke through bash: Windows checkouts may commit gradlew without +x.
+        # Gradle toolchain locations are supplied via setup-java's exported variables.
+        run: bash ./gradlew check --stacktrace -Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64
