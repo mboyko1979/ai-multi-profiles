@@ -586,7 +586,7 @@ async function switchTo(c,id,profile,count=10,comment=''){
  const crashId=ok(await crashed.request('session/new',{cwd:project})).sessionId;
  prompt(crashed,crashId,'hold').catch(()=>{});
  assert(ok(await crashed.request('_ai_multi/describe',{sessionId:crashId})).busy);
- crashed.proc.kill();await new Promise(r=>crashed.proc.exitCode!==null?r():crashed.proc.once('exit',r));
+ crashed.proc.kill('SIGKILL');await new Promise(r=>crashed.proc.exitCode!==null?r():crashed.proc.once('exit',r));
  const recovered=client();ok(await recovered.request('initialize',{protocolVersion:1}));ok(await recovered.request('session/load',{cwd:project,sessionId:crashId}));
  assert.equal(records().find(x=>x.sessionId===crashId).exchanges.at(-1).status,'interrupted');
  const unfinished=await switchTo(recovered,crashId,'grok',5);ok(await prompt(recovered,crashId,unfinished.token));
